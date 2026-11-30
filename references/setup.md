@@ -6,13 +6,13 @@
 ## 0. 攞 repo
 
 ```bash
-git clone https://github.com/ronaldtsecf/whatif-chem-animation.git ~/whatif-chem-animation
+git clone https://github.com/ronaldtsecf/whatif-3d-animation.git ~/whatif-3d-animation
 ```
 
 想 Claude Code 自動識得呢個 skill：將個夾連結入 skill 夾（新開對話就會見到）：
 
 ```bash
-mkdir -p ~/.claude/skills && ln -s ~/whatif-chem-animation ~/.claude/skills/whatif-chem-animation
+mkdir -p ~/.claude/skills && ln -s ~/whatif-3d-animation ~/.claude/skills/whatif-3d-animation
 ```
 
 ## 1. 裝工具（👤 喺終端機打）
@@ -35,7 +35,7 @@ brew install ffmpeg whisper-cpp fribidi python@3.14
 ```bash
 mkdir -p ~/whatif-videos
 $(brew --prefix)/bin/python3.14 -m venv ~/whatif-videos/venv
-~/whatif-videos/venv/bin/pip install -r ~/whatif-chem-animation/scripts/requirements.txt
+~/whatif-videos/venv/bin/pip install -r ~/whatif-3d-animation/scripts/requirements.txt
 ~/whatif-videos/venv/bin/python -c "from PIL import features; print('raqm', features.check('raqm'))"
 ```
 
@@ -58,7 +58,7 @@ $(brew --prefix)/bin/python3.14 -m venv ~/whatif-videos/venv
 ## 5. 真聲效庫（可選，一句指令）
 
 ```bash
-~/whatif-chem-animation/scripts/sfx_fetch.sh
+~/whatif-3d-animation/scripts/sfx_fetch.sh
 ```
 
 由 Mixkit 官網下載 28 個免費聲效同音樂原檔（約 50MB），對 sha256，再剪成出片用嘅檔，放 `~/whatif-videos/sfx-real/`。要見到「出片用 28/28 個有」。
@@ -69,8 +69,8 @@ $(brew --prefix)/bin/python3.14 -m venv ~/whatif-videos/venv
 ## 6. 自檢同煙霧測試
 
 ```bash
-~/whatif-chem-animation/scripts/doctor.sh
-~/whatif-chem-animation/scripts/smoke_test.sh
+~/whatif-3d-animation/scripts/doctor.sh
+~/whatif-3d-animation/scripts/smoke_test.sh
 ```
 
 - `doctor.sh` 逐項印 ✅／❌／⚠️。⚠️ 唔算失敗：Whisper 錄音之後先要，聲效庫唔齊會用合成聲頂住。
@@ -79,7 +79,7 @@ $(brew --prefix)/bin/python3.14 -m venv ~/whatif-videos/venv
 ## 7. 出第一條冇旁白預覽（約 10 至 15 分鐘）
 
 ```bash
-~/whatif-chem-animation/scripts/new_episode.sh ep01-demo --from-example
+~/whatif-3d-animation/scripts/new_episode.sh ep01-demo --from-example
 cd ~/whatif-videos/ep01-demo/shots && ./render_all.sh
 cd ../post && ~/whatif-videos/venv/bin/python build.py --novoice
 ```

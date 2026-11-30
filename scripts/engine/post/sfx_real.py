@@ -473,7 +473,7 @@ def fetch(cat=None):
         url = _orig_url(rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (whatif-chem-animation)"})
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (whatif-3d-animation)"})
             with urllib.request.urlopen(req, timeout=60) as r, open(dst + ".part", "wb") as f:
                 shutil.copyfileobj(r, f)
             os.replace(dst + ".part", dst)
