@@ -1,0 +1,560 @@
+{
+  "_說明": "後製設定。換旁白：只改 voice 一段（同埋 fit_timing 用嘅 anchors，通常唔使改），跟 README 步驟重跑。路徑可以係絕對路徑或者相對本檔。",
+  "script": "../script.md",
+  "shots_dir": "../shots",
+  "timing": "../shots/timing.json",
+  "voice": {
+    "_mode說明": "segments＝每級一個聲檔（pattern 入面 {i} 係 0 至 7）；single＝一條長錄音，cuts 係每級開始秒數（8 個數，可以用 fit_timing.py --suggest-cuts 估）",
+    "mode": "segments",
+    "dir": "../voice/tight",
+    "pattern": "seg_{i}.wav",
+    "file": "",
+    "cuts": [],
+    "label": "你自己嘅錄音（收緊停頓、1.1 倍速）"
+  },
+  "fit": {
+    "_說明": "fit_timing.py 用：每個鏡頭長度＝lead＋旁白長度＋tail（或者寫死 dur）；anchors 將鏡頭內某個 beat 對準：[字, 秒數微調]＝旁白講到嗰幾個字；數字＝鏡頭第幾秒；{beat, off}＝另一個 beat 加減。冇 anchor 嘅 beat 按設計比例跟。2026-11-26 真聲版：beats 全部對返原作者真人錄音（每級講到邊句，畫面做到邊）。",
+    "lead": 0.25,
+    "tail": 0.35,
+    "min_dur": 6.0,
+    "shots": {
+      "0": {
+        "_說明": "開場：唔使逐句對，整段按比例拉長（7.5 → 約 8.8 秒）"
+      },
+      "1": {
+        "_說明": "米粒：旁白次序 浮喺水面 → 變銀色波波周圍走、嘶嘶聲 → 點解呢（問號）→ 放熱、熔（近鏡熱氣）→ hydrogen 推住佢走（頭跟住轉到暈）→ 記住啦…千祈唔好試（海鷗教訓佢，佢縮埋點頭）",
+        "extra_beats": {
+          "cut_peer": 2.6,
+          "cut_water2": 3.0,
+          "cut_hot": 7.0,
+          "scold1": 11.2,
+          "scold2": 11.8,
+          "promise": 12.6
+        },
+        "anchors": {
+          "drop": [
+            "咁細",
+            0.05
+          ],
+          "cut_water": [
+            "你會見佢",
+            -0.05
+          ],
+          "land": [
+            "浮喺水面",
+            0.0
+          ],
+          "cut_peer": [
+            "因為佢 density",
+            -0.1
+          ],
+          "cut_water2": [
+            "佢會變成",
+            -0.1
+          ],
+          "melt": [
+            "銀色",
+            0.05
+          ],
+          "cut_hiss": [
+            "仲有嘶嘶聲",
+            -0.1
+          ],
+          "hiss": [
+            "嘶嘶聲",
+            0.1
+          ],
+          "cut_hot": [
+            "因為佢同水",
+            -0.12
+          ],
+          "cut_face": [
+            "同時放出嚟",
+            -0.12
+          ],
+          "dizzy": [
+            "推住佢",
+            0.35
+          ],
+          "cut_gull": [
+            "記住啦",
+            -0.2
+          ],
+          "gull": [
+            "記住啦",
+            0.1
+          ],
+          "scold1": [
+            "老師",
+            0.0
+          ],
+          "scold2": [
+            "隔住防護罩",
+            0.0
+          ],
+          "promise": [
+            "你千祈",
+            0.0
+          ],
+          "still": [
+            "實驗室",
+            0.3
+          ]
+        }
+      },
+      "2": {
+        "_說明": "1 克：攞住方糖粒（半粒方糖咁大）→ 掟 → 講『著火』先著火 → 黃色火焰近鏡 → 留意返：佢扮老師篤手指搖頭（唔係 hydrogen）→ 火焰近鏡（係 sodium 嘅 flame colour）→ 伏低望 → 『完全反應』卜 → 呆、拍手、咳",
+        "extra_beats": {
+          "cut_point": 4.0,
+          "wag": 4.2,
+          "cut_flame2": 4.4
+        },
+        "anchors": {
+          "toss": [
+            "如果夠熱",
+            -0.35
+          ],
+          "cut_water": {
+            "beat": "toss",
+            "off": 0.95
+          },
+          "land": {
+            "beat": "toss",
+            "off": 1.1
+          },
+          "ignite": {
+            "beat": "land",
+            "off": 0.15
+          },
+          "cut_point": [
+            "留意返",
+            -0.15
+          ],
+          "wag": [
+            "唔係",
+            -0.1
+          ],
+          "cut_flame2": [
+            "而係",
+            -0.1
+          ],
+          "cut_lean": [
+            "而一克",
+            -0.12
+          ],
+          "pop": [
+            "完全反應",
+            0.3
+          ],
+          "clap": {
+            "beat": "pop",
+            "off": 1.05
+          },
+          "cough": {
+            "beat": "pop",
+            "off": 2.3
+          },
+          "still": [
+            "黃色",
+            0.2
+          ]
+        },
+        "_說明_v2": "2026-11-27 v2：『啲 hydrogen 就會著火』一開始就要見到火（獨立審片：舊版遲 0.5 秒）→ ignite 改跟 land（落水後 0.15 秒），land 提早 0.15 秒"
+      },
+      "3": {
+        "_說明": "1 公斤：旁白得 5.5 秒，鏡頭固定 8.5 秒；『直接爆』跟住就爆，前面抬起掟出、後面吹飛、熏黑、草帽跌落頭靠畫面同聲效撐",
+        "dur": 8.5,
+        "beats": {
+          "heave": 0.0,
+          "cut_wide": 2.2,
+          "land": 2.6,
+          "whistle": 2.95,
+          "boom": 4.4,
+          "cut_close": 5.0,
+          "blink": 5.9,
+          "cough": 6.8,
+          "hat": 7.55,
+          "still": 6.0
+        },
+        "voice_at_beat": [
+          "boom",
+          "爆",
+          0.12
+        ]
+      },
+      "4": {
+        "tail": 0.9,
+        "_說明": "1 噸：一噸撳掣 → 私家車（闊鏡見泥頭車）→ 匿埋震（hydrogen）→ 闊鏡落水 → 水柱 → 返嚟：淋水、魚、鞋、擰乾件袍（想像出嚟／真係發生過）→『喺一九四七年』先出真事插畫，『新聞片留低添』講完先走 → 噴水",
+        "extra_beats": {
+          "cut_cower": 2.6,
+          "cut_wide2": 3.2,
+          "wring": 7.2
+        },
+        "anchors": {
+          "peek": 0.0,
+          "press": [
+            "一噸",
+            -0.1
+          ],
+          "cut_wide": [
+            "比一架",
+            0.05
+          ],
+          "tip": {
+            "beat": "cut_wide",
+            "off": 0.1
+          },
+          "cut_cower": [
+            "但今次",
+            -0.1
+          ],
+          "cut_wide2": [
+            "有五百幾",
+            -0.1
+          ],
+          "column": [
+            "成條水柱",
+            0.15
+          ],
+          "land": {
+            "beat": "column",
+            "off": -0.3
+          },
+          "cut_up": {
+            "beat": "column",
+            "off": 0.4
+          },
+          "cut_back": [
+            "當然",
+            -0.1
+          ],
+          "splash": {
+            "beat": "cut_back",
+            "off": 0.3
+          },
+          "fish": [
+            "只係我想像",
+            0.0
+          ],
+          "shoe": [
+            "但類似",
+            0.1
+          ],
+          "wring": {
+            "beat": "shoe",
+            "off": 0.7
+          },
+          "story_in": [
+            "喺一九四七年",
+            -0.05
+          ],
+          "story_out": [
+            "仲有新聞片",
+            1.3
+          ],
+          "spit": {
+            "beat": "story_out",
+            "off": 0.2
+          },
+          "still": [
+            "美國有人",
+            0.5
+          ]
+        }
+      },
+      "5": {
+        "tail": 1.1,
+        "_說明": "維港：問句時搓手等 → 『維港大約有』升上落鈉位正上面（淡粉紅＋蒸氣）→『五億立方米』急拉高見成個維港 →『掉落去』粉紅散到最大 →『撈勻之後』散晒 →『成個維港嘅 pH』返近鏡：洩氣、熱水魚、指、望鏡頭攤手（幾乎冇變過）",
+        "drop_beats": [],
+        "anchors": {
+          "lean": [
+            "會唔會有事",
+            -0.1
+          ],
+          "rise": [
+            "維港大約有",
+            -0.1
+          ],
+          "pink": {
+            "beat": "rise",
+            "off": 0.15
+          },
+          "pull": [
+            "五億",
+            -0.25
+          ],
+          "aerial": [
+            "五億",
+            0.55
+          ],
+          "pink_full": [
+            "掉落去",
+            0.0
+          ],
+          "pink_gone": [
+            "之後",
+            0.1
+          ],
+          "cut_back": [
+            "成個維港嘅 pH",
+            -0.2
+          ],
+          "deflate": {
+            "beat": "cut_back",
+            "off": 0.45
+          },
+          "fish": {
+            "beat": "cut_back",
+            "off": 0.85
+          },
+          "point": {
+            "beat": "cut_back",
+            "off": 1.05
+          },
+          "fish_dive": {
+            "beat": "cut_back",
+            "off": 1.75
+          },
+          "turn": {
+            "beat": "cut_back",
+            "off": 1.95
+          },
+          "shrug": {
+            "beat": "cut_back",
+            "off": 2.25
+          },
+          "blink": {
+            "beat": "cut_back",
+            "off": 3.15
+          },
+          "still": {
+            "beat": "fish",
+            "off": 0.35
+          }
+        }
+      },
+      "6": {
+        "_說明": "要幾多：撳計數機（問題）→『三、二、一』低角度抬頭望天，數一下點一下頭 →『開估啦』講完先切去揭曉貨船鈉山（答案過百萬噸）→ 下巴跌（未計潮汐）→ 主觀鏡望鈉山（更多）→『放心』掩面",
+        "anchors": {
+          "cut_low": [
+            "三、二、一",
+            -0.15
+          ],
+          "look_up": {
+            "beat": "cut_low",
+            "off": 0.15
+          },
+          "cut_wide": [
+            "答案係",
+            -0.12
+          ],
+          "cut_jaw": [
+            "而且",
+            -0.12
+          ],
+          "jaw": {
+            "beat": "cut_jaw",
+            "off": 0.2
+          },
+          "cut_pov": [
+            "實際嘅",
+            -0.12
+          ],
+          "cut_mid": [
+            "放心",
+            -0.18
+          ],
+          "recalc": {
+            "beat": "cut_mid",
+            "off": 0.12
+          },
+          "still": {
+            "beat": "cut_wide",
+            "off": 0.9
+          }
+        }
+      },
+      "7": {
+        "tail": 1.9,
+        "_說明": "收尾：背面嘆氣、海鷗安慰（相關嘅反應要記得）→『Group 1』轉身 → 托下巴諗（越 reactive、越劇烈）叮 →『potassium』由袋攞出紫色金屬 →『仲勁過』舉高 → 留言卡跟『下一集』出、膠囊跟『留言話我知啦』出",
+        "extra_beats": {
+          "think": 2.9
+        },
+        "anchors": {
+          "turn": [
+            "Group 1",
+            0.0
+          ],
+          "think": {
+            "beat": "turn",
+            "off": 0.6
+          },
+          "pocket": [
+            "potassium",
+            -1.0
+          ],
+          "reveal": [
+            "potassium",
+            0.05
+          ],
+          "raise": [
+            "仲勁過",
+            0.0
+          ],
+          "cta": [
+            "下一集",
+            0.0
+          ],
+          "still": [
+            "留言話我知",
+            0.6
+          ]
+        }
+      }
+    }
+  },
+  "out_dir": ".",
+  "font": "~/Library/Fonts/NotoSansHK-VariableFont_wght.ttf",
+  "loudness_lufs": -14.0,
+  "out_name": "ep01_有旁白.mp4",
+  "stills": [
+    {
+      "name": "真聲版v2_第2級鉗住鈉",
+      "shot": 2,
+      "at": [
+        "cue",
+        "半粒方糖",
+        0.5
+      ]
+    },
+    {
+      "name": "真聲版v2_第6級驚訝",
+      "shot": 6,
+      "at": [
+        "beat",
+        "jaw",
+        0.6
+      ]
+    },
+    {
+      "name": "真聲版v2_第5級又鹼又熱",
+      "shot": 5,
+      "at": [
+        "beat",
+        "fish",
+        0.4
+      ]
+    }
+  ],
+  "out_name_novoice": "ep01_冇旁白預覽.mp4",
+  "_novoice說明": "2026-11-26 搞笑版：旁白未錄時跑 python build.py --novoice → out/搞笑版預覽_冇旁白.mp4（唔出字幕，其他字層同聲效照出）。錄咗音之後要先改 fit.shots 嘅 anchors 對返新 beats 名（見 shots/timing.json），再跑 fit_timing.py。",
+  "layers": {
+    "_說明": "2026-11-27 v4 字層設定。lab_until_level＝「只限老師喺實驗室示範」牌由第 1 級出、顯示到第幾級完（事實階梯：只係第 1 級）；hot5_max_right＝第 5 級「呢度：又鹼又熱」牌右緣最多去到 x 幾多（IG 右邊掣大約由 x≈950 開始），三角尖仍然指住 HOT5_TIP。",
+    "lab_until_level": 1,
+    "hot5_max_right": 930
+  },
+  "sfx_real": {
+    "_說明": "真聲效＋背景音樂。enabled＝false 或者 build.py --synth ＝ 全部用程式合成聲（冇音樂）。聲檔用 scripts/sfx_fetch.sh 由 Mixkit 下載。",
+    "enabled": true,
+    "override": {},
+    "fx_dips": [
+      {
+        "names": [
+          "whoosh-short",
+          "slide_whistle",
+          "whistle_tune"
+        ],
+        "cue": [
+          0,
+          "係一隻軟到",
+          "都切得開"
+        ],
+        "pre": 0.2,
+        "post": 0.1,
+        "db": -7.5,
+        "ramp": 0.08,
+        "_註": "v4：0:03「係一隻軟到用刀都切得開嘅金屬」底下擠咗 3 下 whoosh、滑音笛、口哨，v3 Whisper 將『軟到』聽成『遠度』"
+      },
+      {
+        "names": [
+          "harbour_amb"
+        ],
+        "from_beat": [
+          0,
+          "_start",
+          0.0
+        ],
+        "to_beat": [
+          0,
+          "_start",
+          6.0
+        ],
+        "db": -6.0,
+        "ramp": 0.5,
+        "_註": "v4：開場 0–6 秒海旁環境聲再收 6 dB（同上）"
+      }
+    ],
+    "music": {
+      "enabled": true,
+      "under_voice_db": -21.0,
+      "min_gap_db": 21.0,
+      "gap_boost_db": 6.0,
+      "fade_in": 0.6,
+      "fade_out": 3.5,
+      "quiet": [
+        {
+          "from_beat": [
+            5,
+            "pink_gone",
+            -0.45
+          ],
+          "to_beat": [
+            5,
+            "_end",
+            0.0
+          ],
+          "db": -40.0,
+          "ramp": 0.35
+        },
+        {
+          "from_beat": [
+            0,
+            "_start",
+            0.0
+          ],
+          "to_beat": [
+            0,
+            "_end",
+            -0.3
+          ],
+          "db": -5.0,
+          "ramp": 0.3,
+          "_註": "第 4 輪：開場第一句音樂再收 5 dB（Whisper 將『軟到』聽成『遠度』，三輪都係，聲效同 v2 一樣，只差音樂）"
+        }
+      ],
+      "dips": [
+        {
+          "beat": [
+            3,
+            "boom",
+            -0.1
+          ],
+          "len": 1.6,
+          "db": -10.0,
+          "ramp": 0.12
+        },
+        {
+          "beat": [
+            4,
+            "column",
+            -0.1
+          ],
+          "len": 1.8,
+          "db": -6.0,
+          "ramp": 0.15
+        }
+      ],
+      "track": "comical"
+    }
+  }
+}

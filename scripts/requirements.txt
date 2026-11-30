@@ -1,0 +1,5 @@
+# 後製 Python 套件（2026-11-27 實測版本；另外要 brew install fribidi 俾 Pillow 用 raqm 排中文）
+numpy==2.4.4
+scipy==1.17.1
+pillow==12.2.0
+fonttools==4.66.0

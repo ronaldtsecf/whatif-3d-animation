@@ -1,0 +1,558 @@
+{
+  "_說明": "What-if 動畫真聲效庫定義（唯一正本；來源同授權見同夾 SOURCES.md）。聲檔唔入 Git（Mixkit 授權唔准單獨再分發）：每部機用 scripts/sfx_fetch.sh 由 Mixkit 官網自己下載，放 $WHATIF_HOME/sfx-real/（dir 留空＝用呢個預設）；files 記住原檔 sha256，用嚟驗下載啱唔啱。共用程式 scripts/engine/post/sfx_real.py 讀呢份；每集喺 post/config.json 嘅 sfx_real 揀開唔開、揀音樂、逐類微調（override）。",
+  "version": 1,
+  "updated": "2026-11-27",
+  "approved": "原作者 2026-11-27 聽完示範集 ep01 真聲版收貨嘅一套（27 粒聲效＋1 首音樂）",
+  "dir": null,
+  "peaks_dbfs": {
+    "_說明": "封頂：short＝短促聲唔高過品牌庫 pop 峰值；big＝爆炸、水柱、大水花；bed＝底聲（疏落嘅啪聲按平均響度對齊會衝到 −0.4 dBFS，所以要另外封）",
+    "short": -2.5,
+    "big": -1.0,
+    "bed": -6.0
+  },
+  "_kinds說明": "mixkit＝Mixkit 編號（dir/original/sfx/mixkit_N.mp3）；start／end＝原檔剪位（秒）；fade＝尾淡出秒數；fit：natural＝成粒用、cut_to_d＝按事件 d 截（加 extra 秒）、window＝喺 center 附近截 d 秒（滑音笛）、scatter＝將一滴水散成 n 滴；up＝reverse：事件 up=True 時倒轉播（395 係向下滑，倒轉就向上）；cat：short＝峰值唔超過品牌庫 pop（−2.5 dBFS）、big＝峰值唔超過 −1 dBFS、bed＝底聲（峰值唔超過 −6 dBFS）；trim_db＝響度對齊合成版之後再加減。響度對齊：每粒真聲嘅最大瞬時響度（400ms，K 加權）＝原本嗰粒合成聲喺同一位嘅最大瞬時響度（即係保留 v2 已經校好嘅相對大細），再按 cat 封頂。 hiss 嘅 loud_start／calm_start＝原檔秒數：大聲版（intensity ≥ 1.5）由 loud_start 開始，普通版由平穩段 calm_start 開始（原檔頭 1.5 秒有幾下爆聲）；loop＝循環段（原檔秒數）。",
+  "kinds": {
+    "splash_small": {
+      "mixkit": 1311,
+      "name": "Water splash",
+      "use": "細水花（落水）",
+      "start": 0.28,
+      "end": 1.3,
+      "fade": 0.25,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "splash_big": {
+      "mixkit": 1180,
+      "name": "Jump into the water",
+      "use": "大水花（大舊落水、水淋落嚟）",
+      "start": 0.12,
+      "end": 2.2,
+      "fade": 0.35,
+      "fit": "cut_to_d",
+      "extra": 0.4,
+      "d_default": 1.4,
+      "cat": "big"
+    },
+    "fire_ignite": {
+      "mixkit": 1349,
+      "name": "Fast ignition fire",
+      "use": "著火",
+      "start": 0.95,
+      "end": 2.9,
+      "fade": 0.5,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "pok": {
+      "mixkit": 2364,
+      "name": "Hard pop click",
+      "use": "「卜」細爆",
+      "start": 0.0,
+      "end": 0.45,
+      "fade": 0.2,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "boom": {
+      "mixkit": 1705,
+      "name": "Fuel explosion",
+      "use": "大爆炸",
+      "start": 0.03,
+      "end": 2.95,
+      "fade": 0.6,
+      "fit": "natural",
+      "cat": "big"
+    },
+    "muffled_boom": {
+      "mixkit": 1690,
+      "name": "Distant explosion",
+      "use": "遠處悶爆（真事插畫）",
+      "start": 0.0,
+      "end": 1.1,
+      "fade": 0.35,
+      "fit": "natural",
+      "cat": "short",
+      "_註": "插畫 6 個桶相隔 1 秒爆，原檔 5.5 秒太長會疊成一嚿，截 1.1 秒"
+    },
+    "column_roar": {
+      "mixkit": 1703,
+      "name": "Explosion with rocks debris",
+      "use": "水柱衝上天",
+      "start": 0.03,
+      "end": 3.6,
+      "fade": 1.0,
+      "fit": "natural",
+      "cat": "big"
+    },
+    "air_rise": {
+      "mixkit": 607,
+      "name": "Air whoosh and whistle",
+      "use": "鏡頭升高風聲",
+      "start": 0.0,
+      "end": 0.8,
+      "fade": 0.15,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "thud": {
+      "mixkit": 753,
+      "name": "Heavy fall into mud",
+      "use": "跌地",
+      "start": 0.03,
+      "end": 0.6,
+      "fade": 0.1,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "hydraulic": {
+      "mixkit": 3117,
+      "name": "Mechanical technology movements",
+      "use": "泥頭車升斗",
+      "start": 0.02,
+      "end": 1.6,
+      "fade": 0.4,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "scrape": {
+      "mixkit": 1534,
+      "name": "Metallic door sliding",
+      "use": "金屬塊滑落",
+      "start": 0.05,
+      "end": 2.5,
+      "fade": 0.2,
+      "fit": "cut_to_d",
+      "extra": 0.0,
+      "d_default": 0.8,
+      "cat": "short"
+    },
+    "drops": {
+      "mixkit": 3179,
+      "name": "Water drop splashes in cave",
+      "use": "水滴、碎水花跌返落嚟",
+      "start": 0.02,
+      "end": 0.45,
+      "fade": 0.1,
+      "fit": "scatter",
+      "cat": "short"
+    },
+    "whistle_tune": {
+      "mixkit": 738,
+      "name": "Cartoon whistling",
+      "use": "吹口哨扮冇事",
+      "start": 0.0,
+      "end": 0.66,
+      "fade": 0.08,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "slide_whistle": {
+      "mixkit": 395,
+      "name": "Cartoon falling whistle",
+      "use": "滑音笛（嚇親彈起、暈、縮膊）",
+      "start": 0.0,
+      "end": 1.95,
+      "fade": 0.06,
+      "fit": "window",
+      "center": 0.95,
+      "d_default": 0.55,
+      "up": "reverse",
+      "cat": "short"
+    },
+    "boing": {
+      "mixkit": 2894,
+      "name": "Boing hit sound",
+      "use": "boing 彈一彈",
+      "start": 0.0,
+      "end": 0.55,
+      "fade": 0.1,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "clang": {
+      "mixkit": 833,
+      "name": "Metal hammer hit",
+      "use": "噹（嘢撞頭盔）",
+      "start": 0.08,
+      "end": 0.6,
+      "fade": 0.15,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "cough": {
+      "mixkit": 2227,
+      "name": "Young man coughing",
+      "use": "咳出黑煙",
+      "start": 0.08,
+      "end": 1.08,
+      "fade": 0.1,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "flutter": {
+      "mixkit": 2697,
+      "name": "Fly wings movement",
+      "use": "雀仔拍翼",
+      "start": 0.15,
+      "end": 5.3,
+      "fade": 0.12,
+      "fit": "cut_to_d",
+      "extra": 0.0,
+      "d_default": 0.8,
+      "cat": "short"
+    },
+    "flop": {
+      "mixkit": 2457,
+      "name": "Fish flapping",
+      "use": "魚撻尾、嘢跌落頭",
+      "start": 0.0,
+      "end": 0.42,
+      "fade": 0.08,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "pfft": {
+      "mixkit": 2889,
+      "name": "Funny cartoon fast splat",
+      "use": "噴水",
+      "start": 0.0,
+      "end": 0.58,
+      "fade": 0.12,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "quack": {
+      "mixkit": 1014,
+      "name": "Rubber duck squeak",
+      "use": "鴨仔呱",
+      "start": 0.02,
+      "end": 0.56,
+      "fade": 0.06,
+      "fit": "natural",
+      "cat": "short"
+    },
+    "hiss": {
+      "mixkit": 2833,
+      "name": "Pouring soda in a glass",
+      "use": "鈉嘶嘶聲（底聲）",
+      "start": 0.2,
+      "loop": [
+        2.0,
+        5.8
+      ],
+      "loud_start": 0.9,
+      "calm_start": 2.0,
+      "cat": "bed",
+      "trim_db": -3.0,
+      "_註": "第 2 輪收細 3 dB：13 秒『佢會變成』Whisper 聽漏『佢』"
+    },
+    "crackle": {
+      "mixkit": 1329,
+      "name": "Campfire burning crackles",
+      "use": "火噼啪（底聲）",
+      "start": 0.3,
+      "loop": [
+        1.0,
+        13.8
+      ],
+      "cat": "bed"
+    },
+    "harbour_amb": {
+      "mixkit": 1189,
+      "name": "Sea waves ambience",
+      "use": "海旁環境聲（底聲）",
+      "start": 2.0,
+      "loop": [
+        10.0,
+        150.0
+      ],
+      "cat": "bed"
+    },
+    "cricket": {
+      "mixkit": 1788,
+      "name": "Summer crickets loop",
+      "use": "蟋蟀（冇反應靜場，底聲）",
+      "start": 0.5,
+      "loop": [
+        1.0,
+        18.5
+      ],
+      "cat": "bed"
+    }
+  },
+  "_extra說明": "合成版冇嘅新聲（只喺 enabled 時加）：lm＝最大瞬時響度目標（LUFS，混音前，旁白校到 −16 LUFS 嘅尺度）。合成版冇對應，每集 build.py 用 xtra() 加；缺檔就唔加（stars）或者跌返合成（sad_trombone → slide_whistle）。",
+  "extra": {
+    "stars": {
+      "mixkit": 746,
+      "name": "Cartoon dazzle hit and birds",
+      "use": "頭頂星星（暈）",
+      "start": 0.0,
+      "end": 0.95,
+      "fade": 0.3,
+      "fit": "natural",
+      "cat": "short",
+      "lm": -30.0,
+      "_註": "頭頂星星，加喺兩下「暈」（鏡頭 1 頭轉到暈、鏡頭 3 暈）；v3 第 2 輪截到 0.95 秒：原長 1.7 秒會蓋住『記住啦』（Whisper 聽漏『啦』）"
+    },
+    "sad_trombone": {
+      "mixkit": 744,
+      "name": "Trombone disappoint",
+      "use": "洩氣長號（期待落空）",
+      "start": 0.0,
+      "end": 1.45,
+      "fade": 0.3,
+      "fit": "natural",
+      "cat": "short",
+      "lm": -35.0,
+      "_註": "第 5 級洩氣：代替嗰一下 395（唔疊），截到 1.8 秒，喺第二段蟋蟀聲（攤手）之前收；第 3 輪由 −27 收到 −31：佢壓住『幾乎冇變過』嗰句（Whisper 聽成『幾乎無 無變過』）；第 4 輪再收到 −35、截到 1.45 秒（第 3 粒長音縮短），因為第 3 輪仍然聽成『都冇變過』"
+    }
+  },
+  "music": {
+    "_說明": "可揀嘅背景音樂。每集 post/config.json 嘅 sfx_real.music.track 揀邊首（預設 default）；想用庫外嘅曲就寫 sfx_real.music.file（要先查清授權、原作者 批）。",
+    "default": "comical",
+    "tracks": {
+      "comical": {
+        "mixkit_music": 2,
+        "title": "Comical",
+        "author": "Ahjay Stelino",
+        "file": "music_comical.wav",
+        "用過": "示範集 ep01 v3"
+      }
+    },
+    "mix_defaults": {
+      "_說明": "示範集 ep01 v3 校好嘅數；每集 sfx_real.music 寫同名欄就蓋過",
+      "under_voice_db": -21.0,
+      "min_gap_db": 21.0,
+      "gap_boost_db": 6.0,
+      "fade_in": 0.6,
+      "fade_out": 3.5
+    }
+  },
+  "files": {
+    "splash_small.wav": {
+      "bytes": 195898,
+      "sha256": "c6b1910a10b5370dac81cdb4ba2500fd9d633a255f43a22c5ffa41af179837a2"
+    },
+    "splash_big.wav": {
+      "bytes": 399418,
+      "sha256": "c2e2ad5ebf89d3647fb9f5cb50216bbb3435b90a4209e90514f0a94610d8d814"
+    },
+    "fire_ignite.wav": {
+      "bytes": 374458,
+      "sha256": "8bb9eab143930de78b36b5679a825e295c4f1377144c2266bb3a123d037262a9"
+    },
+    "pok.wav": {
+      "bytes": 86458,
+      "sha256": "5395d4fdfc7b54a02c662fb5124a629955f0aac0f8980541abe94fe2f5b3040f"
+    },
+    "boom.wav": {
+      "bytes": 560698,
+      "sha256": "ed19508b226c110c3142c8bc306aed3f1ce32c6bc066842d8b7b3346ac659849"
+    },
+    "muffled_boom.wav": {
+      "bytes": 211258,
+      "sha256": "b6bea7bc33ae45cd7fcdfc3338f7eb76c3416f7f2476fb51bdfacdb5f4308524"
+    },
+    "column_roar.wav": {
+      "bytes": 685498,
+      "sha256": "c91cf388e2e1bd6db3a8d1b72589cbd4d6527376dc426ddb5b107020310143b6"
+    },
+    "air_rise.wav": {
+      "bytes": 153658,
+      "sha256": "e7ac4d50cf391ae539205c9b4f01127d488bb124c763550fddb2d443fc48994c"
+    },
+    "thud.wav": {
+      "bytes": 109498,
+      "sha256": "695a2b2d687432c7b958df0c9942fc2c901a2fab941a25ac1c5aaa7cabb6890e"
+    },
+    "hydraulic.wav": {
+      "bytes": 303418,
+      "sha256": "98287dec43f3ffb67a66f97a7442f4748f42af1fcccd3835efa9b22ae083a5f3"
+    },
+    "scrape.wav": {
+      "bytes": 470458,
+      "sha256": "43925c5c6ea33a2beb378642e52013777b7d68fb72b96f1e32441099eb4f3a74"
+    },
+    "drops.wav": {
+      "bytes": 82618,
+      "sha256": "1b0b6943b50d9b9787dd0f14e84ce95bdd7da46d04cf69ffa3e86ee8cc829da1"
+    },
+    "whistle_tune.wav": {
+      "bytes": 126778,
+      "sha256": "3cb68aba630c8db684179e8768f5f536898a338614321bdca614fdabe5f21f9d"
+    },
+    "slide_whistle.wav": {
+      "bytes": 374458,
+      "sha256": "24aa157e47c1c3ed9d594af79af8862b57fab14e5447257e716c21da1705f61b"
+    },
+    "boing.wav": {
+      "bytes": 105658,
+      "sha256": "4044da1d7172fe169fbb4fdeac52de54917c5b38b59ffc2d98523cbd330a25cb"
+    },
+    "clang.wav": {
+      "bytes": 99898,
+      "sha256": "cf832fd68c0441b2e5724eec3e0e1c7c5ffe0421e6e4924614657628bcb39604"
+    },
+    "cough.wav": {
+      "bytes": 192058,
+      "sha256": "401a036aa43141c227ed4aa459c12364628fd8c2167f52ea0a56566dc93bd3c6"
+    },
+    "flutter.wav": {
+      "bytes": 988858,
+      "sha256": "2ec794b6e1ae4d774c98ab03cc0ee86f88ec17adb8b5ec8fbe0c1089ecc3f495"
+    },
+    "flop.wav": {
+      "bytes": 80698,
+      "sha256": "61197b5ebd456a2d1d660cee93bc912c88f52ae10c7089474e42fbc03a7c8e87"
+    },
+    "pfft.wav": {
+      "bytes": 111414,
+      "sha256": "7f31dae589a5e199f6f73677dba4149280c9e236ba61dbd7f81ae5964391505d"
+    },
+    "quack.wav": {
+      "bytes": 103738,
+      "sha256": "a609d12062055de814dce09ddcacfe45d5787bb45d899bba6634446fbdbca4ad"
+    },
+    "hiss.wav": {
+      "bytes": 1295582,
+      "sha256": "62bcd933663fea2102d736246e99a5cec937d6af28aaa4be49c5dcbf6ebbd101"
+    },
+    "crackle.wav": {
+      "bytes": 2645054,
+      "sha256": "ff4aafa36c4ccf19d350e0b9c4aec8c9e0888f3c153d8b15b40c86d73f2ecd60"
+    },
+    "harbour_amb.wav": {
+      "bytes": 28737234,
+      "sha256": "b65319155bcb0297a930f6cb0a5633f1ebb981977158697d53ceb629eb88edb0"
+    },
+    "cricket.wav": {
+      "bytes": 3519958,
+      "sha256": "fd0b801e7115a73242f7a7f3755a61b88d241db051ac473afba82e169460fc8a"
+    },
+    "stars.wav": {
+      "bytes": 182458,
+      "sha256": "d27ef9853bb4260df8c0a4254001f083064e9c66e1416e8eb054625592b4b3d4"
+    },
+    "sad_trombone.wav": {
+      "bytes": 278458,
+      "sha256": "684c9cf314440d989430498df38a2e5cb2b05ee9d6f8dda374a5f8d0fc315598"
+    },
+    "music_comical.wav": {
+      "bytes": 43940626,
+      "sha256": "7affcff4fe0ee24b3f3332416df57ac6fc2442d474f41a042d3902ac76d23784"
+    },
+    "original/sfx/mixkit_1311.mp3": {
+      "bytes": 52302,
+      "sha256": "948623e86ac346b83e41e01e043b697113b82d31994b382ecb36ee7f113902b3"
+    },
+    "original/sfx/mixkit_1180.mp3": {
+      "bytes": 74222,
+      "sha256": "dc1e826709920e00042d1b110520eb920148e5379c5fd4c61269b899470a8875"
+    },
+    "original/sfx/mixkit_1349.mp3": {
+      "bytes": 157839,
+      "sha256": "ff69db5da22fbad8b56851206d5495b2e271e0bdf31d164bb442eb5bbcf33b57"
+    },
+    "original/sfx/mixkit_2364.mp3": {
+      "bytes": 39145,
+      "sha256": "2fc680a90f2e9a090de8d7afc4c047acfbc2cc9f5a8543a01ee87a8dfa401422"
+    },
+    "original/sfx/mixkit_1705.mp3": {
+      "bytes": 92701,
+      "sha256": "27da6ca922b0f6884f214c9d9dd6887b27308b0005ee7a8cf44d6a19bfe3a655"
+    },
+    "original/sfx/mixkit_1690.mp3": {
+      "bytes": 171672,
+      "sha256": "a399d5c65bfbf7286e4d82f0762ec3d33777ce310a97bd12ac2942f3f18374a2"
+    },
+    "original/sfx/mixkit_1703.mp3": {
+      "bytes": 350345,
+      "sha256": "2e75d8baa7ca50a38c69be86ff08716611d4ef4777f2f0641a28a072e1acadf5"
+    },
+    "original/sfx/mixkit_607.mp3": {
+      "bytes": 27450,
+      "sha256": "0c29e07498863854864d80e3868cf0adec0044a9a76fb1276a75edddfee6f037"
+    },
+    "original/sfx/mixkit_753.mp3": {
+      "bytes": 23801,
+      "sha256": "64556f842e809f3fa778a3864b947ba4fb3d961ea9af58a2a8918c6888b8d045"
+    },
+    "original/sfx/mixkit_3117.mp3": {
+      "bytes": 73906,
+      "sha256": "46bdcef45cb5992aacc899697661738531876301403808fa9d569cf0f4e22866"
+    },
+    "original/sfx/mixkit_1534.mp3": {
+      "bytes": 82782,
+      "sha256": "f8db04f8e91af6870bf79199293782f7f2ee27e6614f2b09fd65f9c610ae0766"
+    },
+    "original/sfx/mixkit_3179.mp3": {
+      "bytes": 62144,
+      "sha256": "5ba33c57f26ca1210133f2fd01c9666fa67b43175020ce2d115130c712e91d59"
+    },
+    "original/sfx/mixkit_738.mp3": {
+      "bytes": 19935,
+      "sha256": "d292e436bdcf3b6ca664f82d6ada885f7c851ccef48fb08a9f90c03c134ae8ed"
+    },
+    "original/sfx/mixkit_395.mp3": {
+      "bytes": 85912,
+      "sha256": "8747437198c3106d9cd649e1730e8b09e81b987ed93127d87b525531416c9b31"
+    },
+    "original/sfx/mixkit_2894.mp3": {
+      "bytes": 41858,
+      "sha256": "8da11d2051cccaaaf2b86aaa6ac4c4bd893d474755016ca6d7630f4ba4b25d57"
+    },
+    "original/sfx/mixkit_833.mp3": {
+      "bytes": 22338,
+      "sha256": "26fd7c308ec2834e4f0f9585b0b595c46054efe1d9d008d9abb1209eaf726d65"
+    },
+    "original/sfx/mixkit_2227.mp3": {
+      "bytes": 38941,
+      "sha256": "1237c233565b867e7324d2ab691e0f8c2702c76b4d31ddd515c951f6931e2b3a"
+    },
+    "original/sfx/mixkit_2697.mp3": {
+      "bytes": 133978,
+      "sha256": "6dec74f4949e1f1718bd0e9ee86134cab7922ca3d3420c5dcfbce45d197e55de"
+    },
+    "original/sfx/mixkit_2457.mp3": {
+      "bytes": 34768,
+      "sha256": "15a75ccbf134a33e16902be3d2ab279f7e9e86bab857793b6ea358be609cb27b"
+    },
+    "original/sfx/mixkit_2889.mp3": {
+      "bytes": 34867,
+      "sha256": "ea3515ec51290c567f66c3552f34b0cdb94fa2c2e179bc30eaf61e3f2851689f"
+    },
+    "original/sfx/mixkit_1014.mp3": {
+      "bytes": 23853,
+      "sha256": "07ca90e7ae96bca2757b85f65ba1944920dde046008161fa3558c238e21b5ddd"
+    },
+    "original/sfx/mixkit_2833.mp3": {
+      "bytes": 225156,
+      "sha256": "02edb3dfc40d3e3436f5b7d1b45cdbe6cc1f06dd9d68ddda5306b3a66019bab4"
+    },
+    "original/sfx/mixkit_1329.mp3": {
+      "bytes": 542767,
+      "sha256": "73d22bdfe741fd1bb879ec53b9b080a910a9202f0873bb1afced15c0ca7fd15e"
+    },
+    "original/sfx/mixkit_1189.mp3": {
+      "bytes": 4685116,
+      "sha256": "4dbe3e7e09db919b604e61d4895cdee7e0296ed0c5a72fa996b5729179f2700d"
+    },
+    "original/sfx/mixkit_1788.mp3": {
+      "bytes": 565857,
+      "sha256": "98f1e61a10dfec0385b15d9343dfd79df6b832e02fe92b1da4f679389d820f30"
+    },
+    "original/sfx/mixkit_746.mp3": {
+      "bytes": 61796,
+      "sha256": "e76aeaf89b264e4b37171ade77b319d10c0e63603c0a086319491d6fa76948cd"
+    },
+    "original/sfx/mixkit_744.mp3": {
+      "bytes": 87376,
+      "sha256": "f67c8c89808f05c6a061a612ab35a362cf2e50e5ad799ea3d9cf82a2083a03ab"
+    },
+    "original/music/mixkit_music_2.mp3": {
+      "bytes": 3664001,
+      "sha256": "2f5ed23f2c51b5aa28b237563ee1249d12094fefce7afdaddee4f5a330e010cb"
+    }
+  }
+}

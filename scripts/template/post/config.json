@@ -1,0 +1,47 @@
+{
+  "_說明": "後製設定（由 template 抄嚟）。路徑用 ~ 寫或者相對本檔。開集後要改：script（實錄稿）、fit.shots（每級 anchors）、stills、out_name。換聲只改 voice。",
+  "script": "../script.md",
+  "shots_dir": "../shots",
+  "timing": "../shots/timing.json",
+  "voice": {
+    "_mode說明": "segments＝每級一個聲檔（pattern 入面 {i} 由 0 起）；single＝一條長錄音，cuts 係每級開始秒數",
+    "mode": "segments",
+    "dir": "../voice/tight",
+    "pattern": "seg_{i}.wav",
+    "file": "",
+    "cuts": [],
+    "label": "真人錄音（收緊停頓、1.1 倍速）"
+  },
+  "fit": {
+    "_說明": "每個鏡頭長度＝lead＋旁白長度＋tail（或者寫死 dur）；anchors 將鏡頭內 beat 對準旁白：[字, 秒數微調]＝講到嗰幾個字；數字＝鏡頭第幾秒；{beat, off}＝另一個 beat 加減。冇 anchor 嘅 beat 按設計比例跟。例子見 examples/ep01-sodium-harbour/post/config.json。",
+    "lead": 0.25,
+    "tail": 0.35,
+    "min_dur": 6.0,
+    "shots": {}
+  },
+  "out_dir": ".",
+  "font": "~/Library/Fonts/NotoSansHK-VariableFont_wght.ttf",
+  "sfx_real": {
+    "_說明": "真聲效＋背景音樂。聲效庫定義喺 assets/sfx-real/catalog.json，聲檔喺 $WHATIF_HOME/sfx-real/（冇就跑 scripts/sfx_fetch.sh 由 Mixkit 下載）。enabled＝false 或者 build.py --synth＝全部程式合成。缺檔嘅類自動用返合成；海鷗叫、船笛、拋嘢 whoosh 本身就係合成。override：逐類蓋過 catalog 設定，例如 {\"hiss\": {\"trim_db\": -5}}。",
+    "enabled": true,
+    "override": {},
+    "_fx_dips說明": "指定聲效喺某段時間另外收細（唔移時間點、唔刪聲；預設空）。每項：names＝聲效表類名；db＝再收幾多；ramp＝窗外淡入淡出秒；時間用 cue＝[級, 頭句字幕包含嘅字, 尾句字幕包含嘅字]＋pre／post 秒，或者 from_beat／to_beat＝[鏡頭, beat 名, 秒數微調]。例子（示範集 ep01）：{\"names\": [\"whoosh-short\", \"slide_whistle\"], \"cue\": [0, \"係一隻軟到\", \"都切得開\"], \"pre\": 0.2, \"post\": 0.1, \"db\": -7.5, \"ramp\": 0.08}。收之前先用淨旁白轉一次字，證明聽錯係聲效造成。",
+    "fx_dips": [],
+    "music": {
+      "_說明": "track＝聲效庫入面嘅曲（而家得 comical）；file＝改用庫外嘅曲（要先查授權、原作者 批）。under_voice_db／min_gap_db／gap_boost_db／fade_in／fade_out 唔寫就用 catalog mix_defaults（示範集 ep01 校好嘅數）。quiet＝靜場收音樂（笑位、蟋蟀位），dips＝短暫收細（大爆炸）；時間寫 from_beat／to_beat／beat＝[鏡頭, beat 名, 秒數微調]（beat 名可以用 _start、_end），或者 from_t／to_t／t＝全片秒數。例子：{\"from_beat\": [5, \"pink_gone\", -0.45], \"to_beat\": [5, \"_end\", 0.0], \"db\": -40.0, \"ramp\": 0.35}；{\"beat\": [3, \"boom\", -0.1], \"len\": 1.6, \"db\": -10.0}。",
+      "enabled": true,
+      "track": "comical",
+      "quiet": [],
+      "dips": []
+    }
+  },
+  "layers": {
+    "_說明": "字層設定。lab_until_level＝「只限老師喺實驗室示範」牌由第 1 級出、顯示到第幾級完（只畀真係老師示範份量嗰級，通常 1）；hot5_max_right＝右邊說明牌（build.py HOT5）右緣最多去到 x 幾多（1080 寬設計座標；IG 右邊掣大約由 x≈950 開始），三角尖自動重計，出咗牌身會停低報錯。「危險，唔好試」牌全片長期，唔喺度設。",
+    "lab_until_level": 1,
+    "hot5_max_right": 930
+  },
+  "loudness_lufs": -14.0,
+  "out_name": "__EP___預覽v1_720p.mp4",
+  "stills": [],
+  "out_name_novoice": "__EP___冇旁白.mp4"
+}

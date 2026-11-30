@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+# 重檔一律放 $WHATIF_HOME，唔入 Git
+*.mp4
+*.mov
+*.wav
+*.m4a
+*.mp3
+*.blend
+*.blend1
+_quick/
+_audit/
+out/

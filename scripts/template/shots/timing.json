@@ -1,0 +1,10 @@
+{
+  "_說明": "每個鏡頭 dur＝秒數、beats＝鏡頭內關鍵時刻（秒）。錄音前手寫設計值（follow_dur:true 只改 dur，beats 按比例跟）；錄完音跑 ../post 嘅 fit_timing.py 按把聲重寫。",
+  "fps": 24,
+  "scale": 1.0,
+  "render_res": [720, 1280],
+  "shots": {
+    "0": {"label": "0 intro", "dur": 6.0, "design_dur": 6.0, "follow_dur": true,
+          "beats": {"wave": 0.5, "shrug": 3.0, "still": 4.0}}
+  }
+}
